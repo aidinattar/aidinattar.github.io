@@ -7,3 +7,6 @@ node_modules/
 
 # Generated from content/ by scripts/build_content.py.
 # Keep generated snippets in Git for first-time local preview.
+
+# RSS feed of the notes, written by scripts/build_content.py at build time.
+feed.xml

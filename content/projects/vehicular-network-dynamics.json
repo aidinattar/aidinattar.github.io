@@ -4,7 +4,6 @@
   "summary": "A project on vehicular networks exploring communication, coordination, and system-level behavior in distributed settings.",
   "details": "",
   "repository": "https://github.com/aidinattar/VehicularNetworks_GT",
-  "featured": false,
-  "home": false,
-  "order": 9
+  "order": 9,
+  "published": false
 }

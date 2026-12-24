@@ -1,43 +1,54 @@
-    </main>
-    <footer class="site-footer">
-      <div class="site-footer__inner">
-        <div class="site-footer__meta">
-          <p class="site-footer__name">Aidin Attar</p>
-          <p class="site-footer__role">PhD Student · NeuRITES Lab · University of Padova</p>
-          <p class="site-footer__links">
-            <a href="https://github.com/aidinattar">GitHub</a>
-            <span class="footer-sep">·</span>
-            <a href="https://linkedin.com/in/aidin-attar">LinkedIn</a>
-            <span class="footer-sep">·</span>
-            <a href="https://scholar.google.com/citations?user=lo-YUIMAAAAJ&amp;hl=it">Google Scholar</a>
-            <span class="footer-sep">·</span>
-            <a href="mailto:attaraidin@gmail.com">Email</a>
-          </p>
-          <p class="site-footer__note">Built with Franklin.jl</p>
-        </div>
-        <div class="footer-affiliations" aria-label="Academic affiliation">
-          <a class="footer-institution" href="https://www.dei.unipd.it/" aria-label="Department of Information Engineering, University of Padova">
-            <img
-              class="footer-institution__logo"
-              src="/assets/affiliations/dei-unipd-white.svg?v=20261010-4"
-              alt="Università di Padova — Dipartimento di Ingegneria dell’Informazione"
-              width="359" height="91"
-            >
-          </a>
-          <a class="footer-neurites" href="https://neurites.dei.unipd.it/" aria-label="NeuRITES Lab, University of Padova">
-            <img
-              class="footer-neurites__logo"
-              src="/assets/affiliations/neurites-white.svg"
-              alt="NeuRITES — Neuromorphic Research in InTelligent Event-driven Systems Lab"
-              width="1120" height="330"
-              loading="lazy"
-            >
-          </a>
-        </div>
+  {{isdef category}}
+  <aside class="note-end" data-category="{{fill category}}" data-date="{{fill date}}"{{isdef updated}} data-updated="{{fill updated}}"{{end}}>
+    <span class="note-end__title" hidden>{{fill title}}</span>
+    <p class="note-end__dates" hidden></p>
+    <section class="publication-citation" hidden>
+      <div class="publication-citation__heading"><h2>Cite this note</h2><button class="publication-citation__copy" type="button" data-copy-bibtex>Copy BibTeX</button></div>
+      <pre><code></code></pre>
+    </section>
+    <p class="back-link"><a href="/notes/"><span aria-hidden="true">←</span>All notes</a></p>
+  </aside>
+  {{end}}
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__meta">
+        <p class="site-footer__name">Aidin Attar</p>
+        <p class="site-footer__role">
+          <a href="https://neurites.dei.unipd.it/">NeuRITES Lab</a><br>
+          Department of Information Engineering<br>
+          University of Padova
+        </p>
+        <p class="site-footer__links">
+          <a href="mailto:attaraidin@gmail.com">Email</a>
+          <a href="https://scholar.google.com/citations?user=lo-YUIMAAAAJ&amp;hl=en">Google Scholar</a>
+          <a href="https://github.com/aidinattar">GitHub</a>
+          <a href="https://linkedin.com/in/aidin-attar">LinkedIn</a>
+        </p>
       </div>
-    </footer>
-  </div>
-  <script defer src="/assets/js/site.js"></script>
+      <div class="footer-affiliations" aria-label="Academic affiliation">
+        <a class="footer-institution" href="https://www.dei.unipd.it/" aria-label="Department of Information Engineering, University of Padova">
+          <img
+            class="footer-institution__logo"
+            src="/assets/affiliations/dei-unipd-white.svg?v=20261010-4"
+            alt="Università di Padova, Dipartimento di Ingegneria dell’Informazione"
+            width="359" height="91"
+            loading="lazy"
+          >
+        </a>
+        <a class="footer-neurites" href="https://neurites.dei.unipd.it/" aria-label="NeuRITES Lab, University of Padova">
+          <img
+            class="footer-neurites__logo"
+            src="/assets/affiliations/neurites-white.svg"
+            alt="NeuRITES, Neuromorphic Research in InTelligent Event-driven Systems Lab"
+            width="1120" height="330"
+            loading="lazy"
+          >
+        </a>
+      </div>
+    </div>
+  </footer>
+  <script defer src="/assets/js/site.js?v=20261224-2"></script>
   {{if hasmath}}
   <!-- Franklin outputs TeX delimiters; KaTeX must render them in the browser. -->
   <script defer src="/libs/katex/katex.min.js"></script>

@@ -1,10 +1,11 @@
 @def title = "Notes | Aidin Attar"
-@def description = "Research notes, technical writing, and occasional updates by Aidin Attar."
+@def description = "Research notes and occasional updates by Aidin Attar."
 
 ~~~
 <section class="page-intro">
   <h1>Notes</h1>
-  <p>Research notes, paper readings, and occasional updates. Some are technical; others are short reflections on work in progress.</p>
+  <p>Notes on papers I am reading and on ideas related to my research, with a few updates in between.</p>
+  <p class="page-intro__links"><a href="/feed.xml">RSS feed</a></p>
 </section>
 ~~~
 

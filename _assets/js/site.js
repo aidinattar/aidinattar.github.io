@@ -1,53 +1,50 @@
 (() => {
   'use strict';
 
-  const toggle = document.querySelector('.site-nav-toggle');
-  const nav = document.getElementById('site-nav');
-  if (toggle && nav) {
-    const closeMenu = () => {
-      toggle.setAttribute('aria-expanded', 'false');
-      nav.classList.remove('is-open');
-    };
-    toggle.addEventListener('click', () => {
-      const open = toggle.getAttribute('aria-expanded') !== 'true';
-      toggle.setAttribute('aria-expanded', String(open));
-      nav.classList.toggle('is-open', open);
-    });
-    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
-    window.addEventListener('resize', () => {
-      if (window.innerWidth > 760) closeMenu();
-    });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') closeMenu();
-    });
-
+  // Mark the current section in the navigation.
+  const nav = document.querySelector('.site-nav');
+  if (nav) {
     const current = window.location.pathname.replace(/\/?$/, '/');
     nav.querySelectorAll('a').forEach(link => {
       const path = new URL(link.href, window.location.origin).pathname.replace(/\/?$/, '/');
-      const section = path !== '/' && current.startsWith(path);
-      if (current === path || section) link.setAttribute('aria-current', 'page');
+      if (current === path || current.startsWith(path)) link.setAttribute('aria-current', 'page');
     });
   }
 
-  let lastTrigger = null;
-  document.querySelectorAll('button[data-dialog]').forEach(trigger => {
-    const dialog = document.getElementById(trigger.dataset.dialog);
-    if (!(dialog instanceof HTMLDialogElement)) return;
-    trigger.addEventListener('click', () => {
-      lastTrigger = trigger;
-      if (typeof dialog.showModal === 'function') dialog.showModal();
-    });
-  });
-
-  document.querySelectorAll('dialog.publication-dialog').forEach(dialog => {
-    dialog.addEventListener('click', event => {
-      if (event.target === dialog) dialog.close();
-    });
-    dialog.addEventListener('close', () => {
-      if (lastTrigger && document.contains(lastTrigger)) lastTrigger.focus();
-      lastTrigger = null;
-    });
-  });
+  // End of a note: dates and, for research notes, a BibTeX entry.
+  const noteEnd = document.querySelector('.note-end');
+  if (noteEnd) {
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const longMonths = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+    const parse = value => {
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec((value || '').trim());
+      return m && +m[2] >= 1 && +m[2] <= 12 ? { y: +m[1], m: +m[2], d: +m[3] } : null;
+    };
+    const show = d => `${d.d} ${months[d.m - 1]} ${d.y}`;
+    const published = parse(noteEnd.dataset.date);
+    const updated = parse(noteEnd.dataset.updated);
+    const dates = noteEnd.querySelector('.note-end__dates');
+    if (published && dates) {
+      dates.textContent = `Published ${show(published)}.` +
+        (updated && noteEnd.dataset.updated !== noteEnd.dataset.date ? ` Last revised ${show(updated)}.` : '');
+      dates.hidden = false;
+    }
+    const cite = noteEnd.querySelector('.publication-citation');
+    const title = (noteEnd.querySelector('.note-end__title')?.textContent || '').trim();
+    if (cite && published && title && /^research/i.test(noteEnd.dataset.category || '')) {
+      const word = (title.toLowerCase().match(/[a-z]{4,}/) || ['note'])[0];
+      const url = 'https://aidinattar.github.io' + window.location.pathname.replace(/index\.html$/, '');
+      cite.querySelector('code').textContent =
+        `@misc{attar${published.y}${word},\n` +
+        `  author = {Attar, Aidin},\n` +
+        `  title = {${title}},\n` +
+        `  year = {${published.y}},\n` +
+        `  month = ${longMonths[published.m - 1]},\n` +
+        `  howpublished = {\\url{${url}}},\n` +
+        `  note = {Research note}\n}`;
+      cite.hidden = false;
+    }
+  }
 
   document.querySelectorAll('[data-copy-bibtex]').forEach(button => {
     button.addEventListener('click', async () => {

@@ -2,15 +2,11 @@
 title = "Graduating with my Master's degree"
 description = "A short note on completing my Master's degree in Physics of Data at the University of Padova."
 summary = "A short personal note on completing my Master's degree in Physics of Data at the University of Padova, with a few photos from graduation day."
-category = 'Milestone note'
-date = '2024-12-06'
-image = '/assets/notes/graduating-masters-degree/graduation-3.jpg'
-image_alt = 'Graduation portrait from the University of Padova'
-topics = [
-	'Physics of Data',
-	'University of Padova',
-	'December 2024',
-]
+category = "Milestone note"
+date = "2024-12-06"
+image = "/assets/notes/graduating-masters-degree/graduation-3.jpg"
+image_alt = "Graduation portrait from the University of Padova"
+topics = ["Physics of Data", "University of Padova", "December 2024"]
 order = 3.0
 published = true
 +++

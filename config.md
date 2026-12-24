@@ -10,6 +10,16 @@ ignore = [
   "Manifest.toml",
   ".gitignore",
   "google4083dfcedcc5d554.html",
+  # Kept in the repository but no longer used by any page: not published.
+  "_assets/home/profile_old.jpg",
+  "_assets/projects/",
+  "_assets/brand/favicon-monogram.svg",
+  "_assets/brand/favicon-seal.svg",
+  "_assets/brand/favicon-signal.svg",
+  "_assets/notes/fast-slow-adaptation/elife-61277-fig1.jpg",
+  "_assets/notes/fast-slow-adaptation/elife-61277-fig2.jpg",
+  "_assets/notes/fast-slow-adaptation/elife-61277-fig4.jpg",
+  "_assets/notes/fast-slow-adaptation/fast-slow-toy-plot.png",
 ]
 
 # build_content.py writes an ignore list for unpublished notes. Note files remain

@@ -56,6 +56,18 @@ content:
       - name: pages
         label: Pages
         type: string
+      - name: summary
+        label: In my words (2-3 sentences on what the paper shows and why it matters; shown on the paper's page)
+        type: text
+      - name: figure
+        label: Key figure (shown on the paper's page)
+        type: image
+      - name: figure_alt
+        label: Figure description (accessibility)
+        type: string
+      - name: figure_caption
+        label: Figure caption
+        type: text
       - name: abstract
         label: Abstract
         type: text
@@ -70,6 +82,15 @@ content:
         type: string
       - name: url
         label: Additional publication URL
+        type: string
+      - name: code
+        label: Code repository URL
+        type: string
+      - name: slides
+        label: Slides URL
+        type: string
+      - name: poster
+        label: Poster URL
         type: string
       - name: bibtex
         label: BibTeX (optional; generated if empty)
@@ -113,15 +134,49 @@ content:
         label: Display order
         type: number
 
+  - name: directions
+    label: Research directions
+    type: collection
+    path: content/directions
+    format: json
+    filename: "{primary}.json"
+    view:
+      primary: title
+      fields: [title, published, order]
+      sort: [order, title]
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: question
+        label: The question, in two or three sentences (shown in the list)
+        type: text
+        required: true
+      - name: body
+        label: Note (Franklin Markdown; maths with $...$ and $$...$$)
+        type: code
+        options:
+          format: markdown
+      - name: reading
+        label: Starting points (one reference per item)
+        type: string
+        list: true
+      - name: order
+        label: Display order
+        type: number
+      - name: published
+        label: Visible on the site
+        type: boolean
+
   - name: projects
-    label: Projects
+    label: Projects (code)
     type: collection
     path: content/projects
     format: json
     filename: "{primary}.json"
     view:
       primary: title
-      fields: [title, category, featured, order]
+      fields: [title, category, published, order]
       sort: [order, title]
     fields:
       - name: title
@@ -134,25 +189,13 @@ content:
         type: text
         required: true
       - name: details
-        label: Additional description (featured projects)
+        label: Additional description (optional)
         type: text
       - name: repository
         label: Repository URL
         type: string
-      - name: image
-        label: Cover image
-        type: image
-      - name: image_alt
-        label: Image description (accessibility)
-        type: string
-      - name: image_contain
-        label: Show entire image without cropping
-        type: boolean
-      - name: featured
-        label: Featured on Projects page
-        type: boolean
-      - name: home
-        label: Display on homepage
+      - name: published
+        label: Visible on the site
         type: boolean
       - name: order
         label: Display order
@@ -186,6 +229,9 @@ content:
         type: string
       - name: date
         label: Date (YYYY-MM-DD; optional)
+        type: string
+      - name: updated
+        label: Last revised (YYYY-MM-DD; optional, only after a substantial change)
         type: string
       - name: image
         label: Preview image

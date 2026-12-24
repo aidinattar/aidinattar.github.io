@@ -1,13 +1,9 @@
 {
-  "title": "Human Activity Recognition with mmWave Radar",
+  "title": "Human activity recognition with mmWave radar",
   "category": "Sensing and machine learning",
-  "summary": "A project on activity recognition from mmWave radar data, combining sensing, signal processing,\n      and machine learning on motion measurements collected across multiple subjects and environments.",
-  "details": "It reflects my interest in intelligent systems that connect data acquisition, representation,\n      and real-world experimental settings.",
+  "summary": "Classification of human activities from range and micro-Doppler radar maps, on recordings of 23 subjects in a home lab and in a hospital. Compares ResNet and Inception classifiers with custom 2D and 3D CNNs, and uses GANs to generate micro-Doppler signatures.",
+  "details": "",
   "repository": "https://github.com/aidinattar/radio-wave-activity-detection",
-  "featured": true,
-  "home": true,
-  "order": 1,
-  "image": "/assets/projects/mmwave-radar.jpg",
-  "image_alt": "Preview image for mmWave radar activity recognition project",
-  "image_contain": false
+  "order": 2,
+  "published": true
 }

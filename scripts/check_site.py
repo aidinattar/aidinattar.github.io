@@ -42,6 +42,17 @@ def check_notes() -> tuple[int, list[str]]:
                 if not image.is_file():
                     issues.append(f'Missing deployed cover image: {image.relative_to(ROOT)} ({source.relative_to(ROOT)})')
 
+    feed = SITE / 'feed.xml'
+    if not feed.is_file():
+        issues.append('Missing notes feed: __site/feed.xml')
+    for source in sorted((ROOT / 'content' / 'publications').glob('*.json')):
+        import json, re
+        if not json.loads(source.read_text(encoding='utf-8')).get('published', True):
+            continue
+        slug = re.sub(r'[^a-z0-9-]', '-', source.stem.lower())
+        if not (SITE / 'publications' / slug / 'index.html').is_file():
+            issues.append(f'Missing publication page: __site/publications/{slug}/index.html')
+
     index = SITE / 'notes' / 'index.html'
     if not index.is_file():
         issues.append('Missing Notes index: __site/notes/index.html')

@@ -12,5 +12,9 @@
   "doi": "10.3217/za2v-bn54",
   "arxiv": "2609.21583",
   "abstract": "We introduce predictive coding layers for spiking neural networks that trade additional local processing for reduced inter-layer communication. Predictive suppression uses prediction error to selectively suppress predictable activity, yielding communication-efficient representations while preserving, and in our experiments improving, task performance.",
-  "published": true
+  "published": true,
+  "summary": "A feedforward spiking network sends every spike to the next layer, including the ones the next layer could have predicted. Here each layer learns a local prediction of its own input and uses the prediction error to gate what it transmits: predictable activity is suppressed, surprising activity goes through.\n\nOn N-MNIST and SHD this cuts the activity communicated between layers by roughly a factor of three while accuracy goes up (97.6% against 94.1%, and 71.7% against 62.1%). The predictor adds local spikes, so the scheme pays off when sending a spike costs more than about twice as much as computing one. All costs are activity counts, not measured energy.",
+  "figure": "/assets/publications/predictive-suppression-overview.png",
+  "figure_alt": "Two diagrams of three layers. On the left every spike is forwarded to the next layer; on the right each layer has an encoder, a predictor and a gate, and only part of the spikes is forwarded.",
+  "figure_caption": "(A) A plain feedforward spiking network forwards its whole representation. (B) With predictive suppression each layer keeps spiking, but a local gate driven by the prediction error holds back the predictable spikes and forwards the surprising ones."
 }

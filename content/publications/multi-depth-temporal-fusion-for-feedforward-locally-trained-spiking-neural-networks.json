@@ -13,5 +13,10 @@
   "arxiv": "arXiv:2609.37047v2",
   "pdf": "https://arxiv.org/pdf/2609.37047",
   "bibtex": "@misc{attar2026multidepthtemporalfusionfeedforward,\n      title={Multi-Depth Temporal Fusion for Feedforward, Locally Trained Spiking Neural Networks}, \n      author={Aidin Attar and Eleonora Cicciarella and Michele Rossi},\n      year={2026},\n      eprint={2609.37047},\n      archivePrefix={arXiv},\n      primaryClass={cs.NE},\n      url={https://arxiv.org/abs/2609.37047}, \n}",
-  "published": true
+  "published": true,
+  "summary": "Without a global error signal, a deep spiking network trained with local rules cannot recover information that an early layer has discarded. This paper asks which architecture suits local learning. The answer it proposes is to keep the early spike-time code, add a few of the earliest events from an intermediate layer, and admit deep features only when they agree in time with the earlier ones.\n\nThe convolutional backbone is trained layer by layer with unsupervised STDP, and labels enter only through the reward of an R-STDP readout. Against a closely matched STDP/R-STDP baseline, accuracy rises by 18.2 points on Fashion-MNIST (to 86.3%) and by 29.2 points on CIFAR-10 (to 62.5%), while MNIST is unchanged.",
+  "figure": "/assets/publications/mdtf-architecture.png",
+  "figure_alt": "Block diagram: a latency-coding front end, four spiking layers S1 to S4 trained with local STDP, a fusion stage that concatenates the early code P with selected events from intermediate and deep layers, and an R-STDP readout decided by the earliest output spike.",
+  "figure_caption": "The architecture. A four-layer spiking backbone is trained with local STDP; Multi-Depth Temporal Fusion concatenates the early code P, the earliest intermediate events and the deep events that agree with them in time; an R-STDP readout classifies by the earliest spike.",
+  "code": "https://github.com/aidinattar/multi-depth-temporal-fusion-snn"
 }

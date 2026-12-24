@@ -11,16 +11,21 @@ Personal site built with [Franklin.jl](https://franklinjl.org/) and published th
 
 The first-time connection to Pages CMS/GitHub is an account authorization, not an additional deployment secret.
 
+## Pages
+
+Home (`index.md`: bio, publications, latest notes, contact), Publications, Notes, Projects and CV. `research.md` and `contact.md` only redirect to the home page, so old links keep working. Fonts (Source Serif 4 and Inter, both under the SIL Open Font License) are served from `_assets/fonts`.
+
 ## Source of truth
 
 | CMS collection | Source files | Website display |
 |---|---|---|
-| Publications | `content/publications/*.json` | Compact bibliography, modal details, auto-BibTeX |
+| Publications | `content/publications/*.json` | Bibliography, one page per paper (`/publications/<file>/`), auto-BibTeX |
 | Theses | `content/theses/*.json` | Theses section of Publications |
-| Projects | `content/projects/*.json` | Projects page and selected homepage projects |
+| Research directions | `content/directions/*.json` | Projects page, with one page each (`/projects/<file>/`, generated into `projects/*.md`) |
+| Projects (code) | `content/projects/*.json` | "Code" list on the Projects page |
 | Notes | `notes/*.md` (TOML-compatible Franklin +++ frontmatter) | Notes index and individual `/notes/<filename>/` pages |
 
-**Do not edit** `_layout/generated/*` directly: these HTML lists are generated before deployment. Notes live only in `notes/*.md` and are edited directly through Pages CMS or in Git. The other collections have sources under `content/`. Page copy outside the four collections (home, research, CV, contact) remains in the original Markdown files and can still be edited normally in GitHub.
+**Do not edit** `_layout/generated/*` directly: these HTML lists are generated before deployment. Notes live only in `notes/*.md` and are edited directly through Pages CMS or in Git. The other collections have sources under `content/`. Page copy outside the four collections (home, CV) remains in the original Markdown files and can still be edited normally in GitHub.
 
 Note formulas are rendered client-side by the locally bundled KaTeX scripts, included only on pages where Franklin detects mathematics. The required scripts are listed in `_layout/foot.html` and `_assets/js/math.js`. Keep these files when changing the site layout.
 
@@ -51,7 +56,11 @@ Only Python 3.11+ (standard library) and the existing Julia dependencies are nee
 
 Use one JSON record per publication. `title`, `authors` (ordered list), `type`, and `year` control the reference list; `venue`, `proceedings`, `pages`, `abstract`, and the DOI/arXiv/PDF links populate the popup. Provide `bibtex` to override the automatically generated minimal BibTeX. Set `published: false` to hide a work without deleting it.
 
-Projects can be marked `featured` (large card in Projects) and `home` (shown on the homepage). Notes are ordered by `order`. Notes with `published: false` are excluded from the index and Franklin routing at build time (via a generated ignore list). The `order` field also controls the project and thesis ordering.
+Each publication gets a page of its own, generated into `publications/*.md` (do not edit those files). The optional fields `summary` (two or three sentences in your own words), `figure` with `figure_alt` and `figure_caption`, `code`, `slides` and `poster` appear there when filled; without them the page shows abstract, links and BibTeX.
+
+Notes have an RSS feed at `/feed.xml`, written by `scripts/build_content.py` at build time (not tracked in Git). Research notes end with a "Cite this note" BibTeX entry built from title and `date`; set `updated` (YYYY-MM-DD) after a substantial revision to show "Last revised".
+
+Projects with `published: false` stay in the repository but are not listed; the others appear on the Projects page in `order`. Notes are ordered by `order`; the first three also appear on the homepage, and all publications are listed there in compact form. Notes with `published: false` are excluded from the index and Franklin routing at build time (via a generated ignore list). The `order` field also controls the thesis ordering.
 
 ### Notes created with Pages CMS
 

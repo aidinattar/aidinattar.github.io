@@ -4,7 +4,6 @@
   "summary": "A real-time dashboard-oriented project for monitoring and publishing data from a particle physics detector.",
   "details": "",
   "repository": "https://github.com/aidinattar/CosmicRays-LiveDashboard",
-  "featured": false,
-  "home": false,
-  "order": 6
+  "order": 6,
+  "published": false
 }

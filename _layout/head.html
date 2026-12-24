@@ -5,12 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {{isdef title}}<title>{{fill title}}</title>{{end}}
   {{isdef description}}<meta name="description" content="{{fill description}}">{{end}}
+  {{isdef redirect_to}}<meta http-equiv="refresh" content="0; url={{fill redirect_to}}">{{end}}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Aidin Attar">
+  {{isdef title}}<meta property="og:title" content="{{fill title}}">{{end}}
+  {{isdef description}}<meta property="og:description" content="{{fill description}}">{{end}}
+  <meta property="og:image" content="https://aidinattar.github.io/assets/home/profile.jpeg">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#faf7f0">
+  <link rel="alternate" type="application/rss+xml" title="Aidin Attar, notes" href="/feed.xml">
   <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon.png">
-  <link rel="stylesheet" href="/libs/katex/katex.min.css">
-  <link rel="stylesheet" href="/css/site.css?v=20261107-1">
+  <link rel="preload" href="/assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  {{if hasmath}}<link rel="stylesheet" href="/libs/katex/katex.min.css">{{end}}
+  <link rel="stylesheet" href="/css/site.css?v=20261224-7">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   {{insert header.html}}
-  <div class="site-shell">
-    <main class="page-content">
+  <main class="page-content" id="main">
