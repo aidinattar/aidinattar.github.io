@@ -158,7 +158,7 @@ content:
         options:
           format: markdown
       - name: reading
-        label: Starting points (one reference per item)
+        label: Starting points (one reference per item; end with doi:10.xxxx/... or a URL to link it)
         type: string
         list: true
       - name: order
@@ -212,8 +212,11 @@ content:
     filename: "{primary}.md"
     view:
       primary: title
-      fields: [title, category, published, order]
-      sort: [order, title]
+      fields: [title, date, category, published]
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
     fields:
       - name: title
         type: string
@@ -228,7 +231,7 @@ content:
         label: Note category
         type: string
       - name: date
-        label: Date (YYYY-MM-DD; optional)
+        label: Date (YYYY-MM-DD; notes are listed newest first)
         type: string
       - name: updated
         label: Last revised (YYYY-MM-DD; optional, only after a substantial change)
@@ -242,9 +245,6 @@ content:
       - name: topics
         type: string
         list: true
-      - name: order
-        label: Display order
-        type: number
       - name: published
         label: Visible on the site
         type: boolean

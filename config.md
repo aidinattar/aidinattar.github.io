@@ -12,6 +12,9 @@ ignore = [
   "google4083dfcedcc5d554.html",
   # Kept in the repository but no longer used by any page: not published.
   "_assets/home/profile_old.jpg",
+  # The Italian CV is out of date: hidden until it is rewritten. To bring it back, remove this line
+  # and the one in .gitignore, and link it from cv.md.
+  "_assets/pdf/Aidin_Attar_CV_IT.pdf",
   "_assets/projects/",
   "_assets/brand/favicon-monogram.svg",
   "_assets/brand/favicon-seal.svg",

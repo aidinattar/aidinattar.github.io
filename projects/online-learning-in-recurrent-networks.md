@@ -27,10 +27,10 @@ How much the dropped terms matter is known only in part. On some tasks the appro
 ~~~
 <h2>Starting points</h2>
 <ul class="reading-list">
-<li>R. J. Williams, D. Zipser. A learning algorithm for continually running fully recurrent neural networks. Neural Computation, 1989.</li>
-<li>F. Zenke, S. Ganguli. SuperSpike: supervised learning in multilayer spiking neural networks. Neural Computation, 2018.</li>
-<li>J. M. Murray. Local online learning in recurrent networks with random feedback. eLife, 2019.</li>
-<li>G. Bellec, F. Scherr, A. Subramoney, E. Hajek, D. Salaj, R. Legenstein, W. Maass. A solution to the learning dilemma for recurrent networks of spiking neurons. Nature Communications, 2020.</li>
+<li>R. J. Williams, D. Zipser. A learning algorithm for continually running fully recurrent neural networks. Neural Computation, 1989. <a href="https://doi.org/10.1162/neco.1989.1.2.270">doi:10.1162/neco.1989.1.2.270</a></li>
+<li>F. Zenke, S. Ganguli. SuperSpike: supervised learning in multilayer spiking neural networks. Neural Computation, 2018. <a href="https://doi.org/10.1162/neco_a_01086">doi:10.1162/neco_a_01086</a></li>
+<li>J. M. Murray. Local online learning in recurrent networks with random feedback. eLife, 2019. <a href="https://doi.org/10.7554/eLife.43299">doi:10.7554/eLife.43299</a></li>
+<li>G. Bellec, F. Scherr, A. Subramoney, E. Hajek, D. Salaj, R. Legenstein, W. Maass. A solution to the learning dilemma for recurrent networks of spiking neurons. Nature Communications, 2020. <a href="https://doi.org/10.1038/s41467-020-17236-y">doi:10.1038/s41467-020-17236-y</a></li>
 </ul>
 <p class="back-link"><a href="/projects/"><span aria-hidden="true">←</span>All projects</a></p>
 ~~~

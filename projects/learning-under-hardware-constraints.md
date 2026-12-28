@@ -29,10 +29,10 @@ EEG classification is a good setting in which to study this. The signals are mul
 ~~~
 <h2>Starting points</h2>
 <ul class="reading-list">
-<li>M. Davies et al. Loihi: a neuromorphic manycore processor with on-chip learning. IEEE Micro, 2018.</li>
-<li>B. Jacob et al. Quantization and training of neural networks for efficient integer-arithmetic-only inference. CVPR, 2018.</li>
-<li>V. J. Lawhern et al. EEGNet: a compact convolutional neural network for EEG-based brain-computer interfaces. Journal of Neural Engineering, 2018.</li>
-<li>E. O. Neftci, H. Mostafa, F. Zenke. Surrogate gradient learning in spiking neural networks. IEEE Signal Processing Magazine, 2019.</li>
+<li>M. Davies et al. Loihi: a neuromorphic manycore processor with on-chip learning. IEEE Micro, 2018. <a href="https://doi.org/10.1109/MM.2018.112130359">doi:10.1109/MM.2018.112130359</a></li>
+<li>B. Jacob et al. Quantization and training of neural networks for efficient integer-arithmetic-only inference. CVPR, 2018. <a href="https://doi.org/10.1109/CVPR.2018.00286">doi:10.1109/CVPR.2018.00286</a></li>
+<li>V. J. Lawhern et al. EEGNet: a compact convolutional neural network for EEG-based brain-computer interfaces. Journal of Neural Engineering, 2018. <a href="https://doi.org/10.1088/1741-2552/aace8c">doi:10.1088/1741-2552/aace8c</a></li>
+<li>E. O. Neftci, H. Mostafa, F. Zenke. Surrogate gradient learning in spiking neural networks: bringing the power of gradient-based optimization to spiking neural networks. IEEE Signal Processing Magazine, 2019. <a href="https://doi.org/10.1109/MSP.2019.2931595">doi:10.1109/MSP.2019.2931595</a></li>
 </ul>
 <p class="back-link"><a href="/projects/"><span aria-hidden="true">←</span>All projects</a></p>
 ~~~

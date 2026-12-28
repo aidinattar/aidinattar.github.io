@@ -29,10 +29,10 @@ What I would like to understand is whether learning in a winner-take-all network
 ~~~
 <h2>Starting points</h2>
 <ul class="reading-list">
-<li>T. Masquelier, S. J. Thorpe. Unsupervised learning of visual features through spike timing dependent plasticity. PLoS Computational Biology, 2007.</li>
-<li>B. Nessler, M. Pfeiffer, L. Buesing, W. Maass. Bayesian computation emerges in generic cortical microcircuits through spike-timing-dependent plasticity. PLoS Computational Biology, 2013.</li>
-<li>P. U. Diehl, M. Cook. Unsupervised learning of digit recognition using spike-timing-dependent plasticity. Frontiers in Computational Neuroscience, 2015.</li>
-<li>Q. Li, L. Chen, C. Tai, W. E. Maximum principle based algorithms for deep learning. Journal of Machine Learning Research, 2018.</li>
+<li>T. Masquelier, S. J. Thorpe. Unsupervised learning of visual features through spike timing dependent plasticity. PLoS Computational Biology, 2007. <a href="https://doi.org/10.1371/journal.pcbi.0030031">doi:10.1371/journal.pcbi.0030031</a></li>
+<li>B. Nessler, M. Pfeiffer, L. Buesing, W. Maass. Bayesian computation emerges in generic cortical microcircuits through spike-timing-dependent plasticity. PLoS Computational Biology, 2013. <a href="https://doi.org/10.1371/journal.pcbi.1003037">doi:10.1371/journal.pcbi.1003037</a></li>
+<li>P. U. Diehl, M. Cook. Unsupervised learning of digit recognition using spike-timing-dependent plasticity. Frontiers in Computational Neuroscience, 2015. <a href="https://doi.org/10.3389/fncom.2015.00099">doi:10.3389/fncom.2015.00099</a></li>
+<li>Q. Li, L. Chen, C. Tai, W. E. Maximum principle based algorithms for deep learning. Journal of Machine Learning Research, 2018. <a href="https://jmlr.org/papers/v18/17-653.html">jmlr.org/papers/v18/17-653</a></li>
 </ul>
 <p class="back-link"><a href="/projects/"><span aria-hidden="true">←</span>All projects</a></p>
 ~~~

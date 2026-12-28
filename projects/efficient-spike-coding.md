@@ -29,9 +29,9 @@ All of this concerns the reconstruction of $\mathbf{x}$. What I would like to un
 ~~~
 <h2>Starting points</h2>
 <ul class="reading-list">
-<li>M. Boerlin, C. K. Machens, S. Denève. Predictive coding of dynamical variables in balanced spiking networks. PLoS Computational Biology, 2013.</li>
-<li>S. Denève, C. K. Machens. Efficient codes and balanced networks. Nature Neuroscience, 2016.</li>
-<li>W. Brendel, R. Bourdoukan, P. Vertechi, C. K. Machens, S. Denève. Learning to represent signals spike by spike. PLoS Computational Biology, 2020.</li>
+<li>M. Boerlin, C. K. Machens, S. Denève. Predictive coding of dynamical variables in balanced spiking networks. PLoS Computational Biology, 2013. <a href="https://doi.org/10.1371/journal.pcbi.1003258">doi:10.1371/journal.pcbi.1003258</a></li>
+<li>S. Denève, C. K. Machens. Efficient codes and balanced networks. Nature Neuroscience, 2016. <a href="https://doi.org/10.1038/nn.4243">doi:10.1038/nn.4243</a></li>
+<li>W. Brendel, R. Bourdoukan, P. Vertechi, C. K. Machens, S. Denève. Learning to represent signals spike by spike. PLoS Computational Biology, 2020. <a href="https://doi.org/10.1371/journal.pcbi.1007692">doi:10.1371/journal.pcbi.1007692</a></li>
 </ul>
 <p class="back-link"><a href="/projects/"><span aria-hidden="true">←</span>All projects</a></p>
 ~~~

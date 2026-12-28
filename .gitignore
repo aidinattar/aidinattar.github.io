@@ -10,3 +10,6 @@ node_modules/
 
 # RSS feed of the notes, written by scripts/build_content.py at build time.
 feed.xml
+
+# Italian CV, hidden until it is rewritten (see config.md).
+_assets/pdf/Aidin_Attar_CV_IT.pdf

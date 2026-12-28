@@ -52,6 +52,10 @@ julia --project=. -e 'using Franklin; optimize(clear=true)'
 
 Only Python 3.11+ (standard library) and the existing Julia dependencies are needed. The GitHub workflow runs the generator before Franklin so the CMS changes propagate to every relevant page; no extra backend or CMS build service is required.
 
+## CV
+
+The page is `cv.md` (its publications come from `content/publications`). The PDF is `_assets/pdf/Aidin_Attar_CV_EN.pdf`, built from `academic.tex` in the separate CV repository: replace the file to update it.
+
 ## Publication fields
 
 Use one JSON record per publication. `title`, `authors` (ordered list), `type`, and `year` control the reference list; `venue`, `proceedings`, `pages`, `abstract`, and the DOI/arXiv/PDF links populate the popup. Provide `bibtex` to override the automatically generated minimal BibTeX. Set `published: false` to hide a work without deleting it.
@@ -60,7 +64,7 @@ Each publication gets a page of its own, generated into `publications/*.md` (do 
 
 Notes have an RSS feed at `/feed.xml`, written by `scripts/build_content.py` at build time (not tracked in Git). Research notes end with a "Cite this note" BibTeX entry built from title and `date`; set `updated` (YYYY-MM-DD) after a substantial revision to show "Last revised".
 
-Projects with `published: false` stay in the repository but are not listed; the others appear on the Projects page in `order`. Notes are ordered by `order`; the first three also appear on the homepage, and all publications are listed there in compact form. Notes with `published: false` are excluded from the index and Franklin routing at build time (via a generated ignore list). The `order` field also controls the thesis ordering.
+Projects with `published: false` stay in the repository but are not listed; the others appear on the Projects page in `order`. Notes are listed by `date`, newest first; the first three also appear on the homepage, and all publications are listed there in compact form. Notes with `published: false` are excluded from the index and Franklin routing at build time (via a generated ignore list). The `order` field also controls the thesis ordering.
 
 ### Notes created with Pages CMS
 

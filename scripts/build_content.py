@@ -226,6 +226,16 @@ def pub_line(item: dict) -> str:
 
 write('home-publications.html', '<ul class="entry-list">\n' + '\n'.join(pub_line(p) for p in published) + '\n</ul>' if published else '<p class="muted-empty">No publications listed yet.</p>')
 
+def pub_timeline(item: dict) -> str:
+    """The same publication as a row of the CV page."""
+    return (f'<div class="timeline-item"><div class="timeline-date">{e(item.get("year", ""))}</div><div class="timeline-content">'
+            f'<h3><a href="{pub_href(item)}">{e(item.get("title", "Untitled"))}</a></h3>'
+            f'<p class="timeline-place">{", ".join(e(a) for a in (item.get("authors") or []))}</p>'
+            f'<p>{e(item.get("venue", ""))}</p></div></div>')
+
+
+write('cv-publications.html', '<div class="timeline">\n' + '\n'.join(pub_timeline(p) for p in published) + '\n</div>')
+
 theses = sorted(items('theses'), key=lambda item: int(item.get('order') or 9999))
 thesis_html = []
 for t in theses:
@@ -268,13 +278,23 @@ def direction_entry(item: dict) -> str:
             f'<p class="entry__text">{e(item.get("question", ""))}</p></li>')
 
 
+def reference(text: str) -> str:
+    """Escape a reference and link the DOI or URL that closes it."""
+    match = re.search(r'\s(doi:(10\.\S+)|https?://\S+)$', text)
+    if not match:
+        return raw(text)
+    target = f'https://doi.org/{match.group(2)}' if match.group(2) else match.group(1)
+    label = match.group(1) if match.group(2) else re.sub(r'^https?://(www\.)?|\.html?$|/$', '', target)
+    return f'{raw(text[:match.start()])} <a href="{url(target)}">{raw(label)}</a>'
+
+
 def direction_page(item: dict) -> str:
     title = item.get('title', '')
     question = re.sub(r'\s+', ' ', str(item.get('question') or '')).strip()
     reading = [str(r).strip() for r in (item.get('reading') or []) if str(r).strip()]
     reading_html = ''
     if reading:
-        reading_html = '<h2>Starting points</h2>\n<ul class="reading-list">\n' + '\n'.join(f'<li>{raw(r)}</li>' for r in reading) + '\n</ul>'
+        reading_html = '<h2>Starting points</h2>\n<ul class="reading-list">\n' + '\n'.join(f'<li>{reference(r)}</li>' for r in reading) + '\n</ul>'
     return f'''{DIRECTION_MARK}
 @def title = "{julia_string(e(title))} | Aidin Attar"
 @def description = "{julia_string(e(question))}"
@@ -334,7 +354,9 @@ for source in sorted(NOTES.glob('*.md')):
 # Keep unpublished notes out of Franklin's routing, not just the index.
 # config.md reads this file to extend its ignore list during a build.
 write('unpublished-notes.txt', '\n'.join(unpublished_notes))
-note_entries.sort(key=lambda m: (int(m.get('order') or 9999), str(m.get('title') or '')))
+# Newest first; undated notes go last.
+note_entries.sort(key=lambda m: str(m.get('title') or ''))
+note_entries.sort(key=lambda m: str(m.get('date') or ''), reverse=True)
 MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
           'August', 'September', 'October', 'November', 'December']
 

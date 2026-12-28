@@ -1,21 +1,20 @@
 @def title = "Projects | Aidin Attar"
-@def description = "Some research directions and code by Aidin Attar."
+@def description = "Research directions and code by Aidin Attar."
 
 ~~~
 <section class="page-intro">
   <h1>Projects</h1>
-  <p>Some of the directions I am looking into, and some code.</p>
 </section>
 ~~~
 
-## Some directions
+## Directions
 
-A few of the questions I am looking into, each with a short note on its background. They are not all of my work, nor its main line, which is in the [publications](/publications/).
+Questions I am looking into alongside my main line of work, which is in the [publications](/publications/). Each comes with a short note on its background.
 
 {{insert generated/directions.html}}
 
 ## Code
 
-A few repositories. The rest is on [GitHub](https://github.com/aidinattar).
+Selected repositories. The rest is on [GitHub](https://github.com/aidinattar).
 
 {{insert generated/projects.html}}
