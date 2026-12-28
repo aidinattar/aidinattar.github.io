@@ -18,5 +18,7 @@
   "figure": "/assets/publications/mdtf-architecture.png",
   "figure_alt": "Block diagram: a latency-coding front end, four spiking layers S1 to S4 trained with local STDP, a fusion stage that concatenates the early code P with selected events from intermediate and deep layers, and an R-STDP readout decided by the earliest output spike.",
   "figure_caption": "The architecture. A four-layer spiking backbone is trained with local STDP; Multi-Depth Temporal Fusion concatenates the early code P, the earliest intermediate events and the deep events that agree with them in time; an R-STDP readout classifies by the earliest spike.",
-  "code": "https://github.com/aidinattar/multi-depth-temporal-fusion-snn"
+  "code": "https://github.com/aidinattar/multi-depth-temporal-fusion-snn",
+  "date": "2026-09-29",
+  "news": "New preprint on [multi-depth temporal fusion] for locally trained spiking networks, with public code."
 }

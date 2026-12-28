@@ -47,6 +47,12 @@ content:
         label: Year
         type: number
         required: true
+      - name: date
+        label: Date (YYYY-MM-DD; with a date the publication is announced in the home page news)
+        type: string
+      - name: news
+        label: News line (optional; [words] in square brackets link to the paper's page; if empty, one is written from the title)
+        type: string
       - name: venue
         label: Venue (journal, workshop or conference)
         type: string
@@ -97,6 +103,32 @@ content:
         type: code
         options:
           format: markdown
+      - name: published
+        label: Visible on the site
+        type: boolean
+
+  - name: news
+    label: News
+    type: collection
+    path: content/news
+    format: json
+    filename: "{date}-{hour}{minute}{second}.json"
+    view:
+      primary: text
+      fields: [text, date, published]
+      sort: [date]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: date
+        label: Date (YYYY-MM-DD)
+        type: string
+        required: true
+      - name: text
+        label: News, one sentence. Links are written [words](https://address)
+        type: string
+        required: true
       - name: published
         label: Visible on the site
         type: boolean

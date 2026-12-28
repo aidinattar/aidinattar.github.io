@@ -52,6 +52,10 @@ julia --project=. -e 'using Franklin; optimize(clear=true)'
 
 Only Python 3.11+ (standard library) and the existing Julia dependencies are needed. The GitHub workflow runs the generator before Franklin so the CMS changes propagate to every relevant page; no extra backend or CMS build service is required.
 
+## News
+
+The News section of the home page shows the five most recent items, newest first. Publications announce themselves: give one a `date` and it appears there, with the text of its `news` field or, if that is empty, a line built from type, venue and title. Everything else is a one-sentence record in `content/news/*.json` ("News" in Pages CMS).
+
 ## CV
 
 The page is `cv.md` (its publications come from `content/publications`). The PDF is `_assets/pdf/Aidin_Attar_CV_EN.pdf`, built from `academic.tex` in the separate CV repository: replace the file to update it.

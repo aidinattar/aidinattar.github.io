@@ -37,6 +37,10 @@
 </section>
 ~~~
 
+## News
+
+{{insert generated/home-news.html}}
+
 ## Publications
 
 {{insert generated/home-publications.html}}

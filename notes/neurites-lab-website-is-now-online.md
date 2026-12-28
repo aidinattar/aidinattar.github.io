@@ -8,7 +8,7 @@ image = "/assets/neuritesprimary.svg"
 image_alt = "NeuRITES Logo"
 topics = ["NeuRITES Lab", "Research group"]
 order = 1.0
-published = true
+published = false
 +++
 ~~~
 <section class="page-intro note-intro">

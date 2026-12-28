@@ -190,7 +190,9 @@ def paper_page(item: dict) -> str:
 
 
 published = [item for item in items('publications') if item.get('published', True)]
-published.sort(key=lambda p: (-int(p.get('year') or 0), str(p.get('title','')).lower()))
+published.sort(key=lambda p: str(p.get('title','')).lower())
+# Newest first; the date, when given, orders papers of the same year.
+published.sort(key=lambda p: (int(p.get('year') or 0), str(p.get('date') or '')), reverse=True)
 by_type = [('journal', 'Journal articles'), ('conference', 'Conference papers'), ('preprint', 'Preprints'), ('book', 'Book chapters')]
 publication_parts = ['<div class="publications-list">']
 for typ, label in by_type:
@@ -416,4 +418,43 @@ for n in sorted(note_entries, key=lambda m: str(m.get('date') or ''), reverse=Tr
 </rss>
 ''', encoding='utf-8')
 
-print(f'Generated {len(published)} publications, {len(theses)} theses, {len(projects)} projects, {len(note_entries)} notes.')
+# News on the home page: one line per publication with a date, plus the items in content/news.
+NEWS_LIMIT = 5
+
+
+def news_text(text: object, default_link: str = '') -> str:
+    """Escape a line and turn [words](address) into links. In a publication, [words] alone links to its page."""
+    line = re.sub(r'\s+', ' ', str(text or '')).strip()
+    out, last = [], 0
+    for match in re.finditer(r'\[([^\]]+)\](?:\(([^)\s]+)\))?', line):
+        href = url(match.group(2) or default_link)
+        out.append(e(line[last:match.start()]))
+        out.append(f'<a href="{href}">{e(match.group(1))}</a>' if href else e(match.group(1)))
+        last = match.end()
+    return ''.join(out) + e(line[last:])
+
+
+def publication_news(item: dict) -> str:
+    """The line written in the `news` field, or a standard one built from type, venue and title."""
+    if item.get('news'):
+        return news_text(item['news'], pub_href(item))
+    venue = re.sub(r'\s+', ' ', str(item.get('venue') or '')).strip()
+    acronym = re.findall(r'\(([^()]+)\)', venue)
+    lead = {'preprint': 'New preprint', 'book': 'New book chapter',
+            'conference': f'Paper at {acronym[-1] if acronym else venue}' if venue else 'New conference paper',
+            'journal': f'New article in {venue}' if venue else 'New journal article'}.get(item.get('type'), 'New publication')
+    return f'{e(lead)}: <a href="{pub_href(item)}">{e(item.get("title", ""))}</a>'
+
+
+def month_year(value: object) -> str:
+    match = re.fullmatch(r'(\d{4})-(\d{2})(?:-\d{2})?', str(value or '').strip())
+    return f'{MONTHS[int(match.group(2)) - 1][:3]} {match.group(1)}' if match and 1 <= int(match.group(2)) <= 12 else ''
+
+
+news = [(str(p['date']), publication_news(p)) for p in published if month_year(p.get('date'))]
+news += [(str(n['date']), news_text(n.get('text'))) for n in items('news') if n.get('published', True) and month_year(n.get('date'))]
+news.sort(key=lambda entry: entry[0], reverse=True)
+news_rows = [f'<li class="news__item"><span class="news__date">{month_year(when)}</span><span class="news__text">{line}</span></li>' for when, line in news[:NEWS_LIMIT]]
+write('home-news.html', '<ul class="news">\n' + '\n'.join(news_rows) + '\n</ul>' if news_rows else '<p class="muted-empty">No news at the moment.</p>')
+
+print(f'Generated {len(published)} publications, {len(theses)} theses, {len(projects)} projects, {len(note_entries)} notes, {len(news)} news.')
