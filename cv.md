@@ -20,7 +20,7 @@
     <div class="timeline-content">
       <h3>PhD in Information Engineering</h3>
       <p class="timeline-place">University of Padova</p>
-      <p>NeuRITES Lab (Prof. Michele Rossi). Research on learning in spiking neural networks and local learning rules.</p>
+      <p>NeuRITES Lab. Supervisors: Prof. Michele Rossi and Prof. Nicolò Navarin. Research on learning in spiking neural networks and local learning rules.</p>
     </div>
   </div>
   <div class="timeline-item">

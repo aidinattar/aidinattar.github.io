@@ -14,13 +14,15 @@
     </p>
     <p>
       I am a PhD student at the <a href="https://www.dei.unipd.it/">Department of Information Engineering</a>
-      of the University of Padova, in the NeuRITES Lab led by Prof. Michele Rossi. My research is on learning
-      in spiking neural networks, and in particular on local learning rules as alternatives to error backpropagation.
+      of the University of Padova and a member of the <a href="https://neurites.dei.unipd.it/">NeuRITES Lab</a>.
+      My research is on learning in spiking neural networks, and in particular on local learning rules as alternatives to error backpropagation.
     </p>
     <p>
       I am also interested in the theory of spiking networks and of quantization, in continual learning and
       in computational neuroscience. I studied physics before the PhD: I hold a BSc in Physics and an MSc in
-      Physics of Data from the University of Padova.
+      Physics of Data from the University of Padova. My supervisors are
+      <a href="https://neurites.dei.unipd.it/people/michele-rossi/">Prof. Michele Rossi</a> and
+      <a href="https://neurites.dei.unipd.it/people/nicolo-navarin/">Prof. Nicolò Navarin</a>.
     </p>
     <p class="home-intro__links">
       <a href="mailto:attaraidin@gmail.com">Email</a>
